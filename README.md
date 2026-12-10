@@ -33,8 +33,8 @@ The notebook follows these steps:
 5. Divides the cleaned data into training and test sets.
 6. Fills in missing values, scales the numerical columns, and converts categories into numerical columns.
 7. Compares Linear Regression, Ridge, and LASSO with three-fold cross-validation.
-8. Uses up to 50,000 training rows during model comparison so the code runs faster.
-9. Tests several Ridge `alpha` values and selects the best one.
+8. Uses all training rows during model comparison.
+9. Tests several Ridge `alpha` values on all training rows and selects the best one.
 10. Trains the selected Ridge model on all the training data.
 11. Tests the final model on data it has not seen before.
 12. Examines the model coefficients to find features connected with higher and lower prices.
@@ -52,6 +52,19 @@ The analysis suggests that:
 
 The final Ridge model estimates vehicle prices while using regularization to reduce overfitting. Positive model coefficients are connected with higher predicted prices. Negative coefficients are connected with lower predicted prices. These are relationships found in the data, but they do not prove that one feature directly causes the price to change.
 
+## Model Results
+
+After cleaning the data, the model used 290,272 training rows and 72,569 test rows. All training rows were used for model comparison and tuning.
+
+- Ridge had the lowest cross-validation RMSE: **$7,991.27**.
+- Linear Regression had a cross-validation RMSE of **$7,991.47**.
+- LASSO had a cross-validation RMSE of **$7,993.10**.
+- The best Ridge `alpha` was **1**.
+- The final Ridge model had a test MAE of **$5,559.43**.
+- The final Ridge model had a test RMSE of **$7,936.89**.
+
+The model connected features such as Ferrari, Tesla, 12-cylinder engines, diesel fuel, Porsche, and clean titles with higher predicted prices. Greater vehicle age had a strong connection with lower predicted prices.
+
 ## Recommendations for Dealers
 
 Dealers should pay close attention to a vehicle's age, mileage, manufacturer, body type, condition, and title status. Newer, lower-mileage vehicles with clean titles are often stronger choices for inventory.
@@ -64,4 +77,4 @@ The model can help a dealer compare a predicted price with a seller's asking pri
 
 Open [prompt_II.ipynb](prompt_II.ipynb) in Jupyter Notebook or JupyterLab and run the cells from top to bottom. Keep the notebook in this folder so it can find `data/vehicles.csv`.
 
-Model comparison and tuning may take several minutes because many models must be trained. The comparison uses no more than 50,000 training rows to save time. The selected model is then trained on the full training dataset.
+Model comparison and tuning may take a while because cross-validation trains several models using all training rows. The selected model is then trained on the full training dataset.
