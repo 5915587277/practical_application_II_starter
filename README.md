@@ -20,7 +20,7 @@ The project uses `data/vehicles.csv`. It contains used-car listings with informa
 
 The original data has missing values, duplicate rows, inconsistent categories, and some unrealistic prices, years, and mileage values. These issues are handled before the models are trained.
 
-The raw CSV is not stored in this GitHub repository because it is a large course dataset. Obtain `vehicles.csv` from the course materials and place it in the `data` folder before running the notebook.
+The repository includes the course dataset at `data/vehicles.csv`, so the notebook can be run without downloading the CSV separately.
 
 ## Analysis
 
